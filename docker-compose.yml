@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: pharma_qms_postgres
+    environment:
+      POSTGRES_USER: qms_user
+      POSTGRES_PASSWORD: qms_password
+      POSTGRES_DB: pharma_qms_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  server:
+    build: ./server
+    container_name: pharma_qms_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://qms_user:qms_password@db:5432/pharma_qms_db
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=gemma2-9b-it
+      - SECRET_KEY=pharma_qms_super_secret_key_21cfr11_compliance_2026
+    depends_on:
+      - db
+
+  client:
+    build: ./client
+    container_name: pharma_qms_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+
+volumes:
+  postgres_data:

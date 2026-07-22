@@ -1,0 +1,49 @@
+# Environment & Secrets (NEVER push API keys to GitHub!)
+.env
+*.env
+!.env.example
+
+# Local Database Files
+*.db
+*.sqlite
+*.sqlite3
+sql_app.db
+
+# Node.js & React Client
+node_modules/
+/client/node_modules/
+/client/dist/
+/client/build/
+.npm
+npm-debug.log*
+
+# Python & Virtual Environments
+__pycache__/
+*/__pycache__/
+*/*/__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE & Editor Configs
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
